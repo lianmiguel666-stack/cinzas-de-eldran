@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-const FILE = 'file:///tmp/claude-0/-home-claude/adec4919-64e7-565b-a304-eecc0d04f24f/scratchpad/cinzas-de-eldran.html';
+const FILE = 'file://' + require('path').resolve(__dirname, '../index.html');
 const STUB = `(function(){function mk(){const f=function(){};return new Proxy(f,{get(t,p){if(p===Symbol.toPrimitive)return()=>0;if(p==='then')return undefined;if(p==='traverse')return function(){};if(!(p in t))t[p]=mk();return t[p];},set(t,p,v){t[p]=v;return true;},apply(){return mk();},construct(){return mk();}});}
 window.THREE=new Proxy({}, {get(t,p){ if(!(p in t)) t[p]=mk(); return t[p]; }});})();`;
 (async () => {
