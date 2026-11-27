@@ -2,6 +2,12 @@
 
 RPG de clique em 3D para celular, em um único arquivo HTML (`index.html`). Sem instalação: é só abrir o arquivo no navegador.
 
+## ▶ Jogar agora
+
+**[https://lianmiguel666-stack.github.io/cinzas-de-eldran/](https://lianmiguel666-stack.github.io/cinzas-de-eldran/)**
+
+(O link funciona depois de ativar o GitHub Pages: *Settings → Pages → Deploy from a branch → main → / (root)*.)
+
 ## O que tem no jogo
 
 - **13 classes jogáveis**, entre elas Guerreiro, Mago, Vampiro, Lobisomem, Druida, Bardo, Alquimista e a costureira Dora, com personalização de nome, cores e adornos.
