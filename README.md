@@ -47,3 +47,7 @@ As capturas de tela dos testes vão para `tests/out/`.
 ## Tecnologia
 
 HTML, CSS e JavaScript puros, Three.js r128 (CDN) e Web Audio API.
+
+## Créditos
+
+Criado por **Lian Evangelista**, com a ajuda do [Claude](https://claude.com), a IA da Anthropic, na verificação de bugs e nos testes.
