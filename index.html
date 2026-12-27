@@ -2535,7 +2535,7 @@ nav button[aria-selected="true"] svg { transform: translateY(-1px) scale(1.12); 
       o.eq = Object.assign(f.eq, o.eq || {});
       o.q = Object.assign(f.q, o.q || {}); o.qt = Object.assign(f.qt, o.qt || {});
       o.auto = !!o.auto; o.t = o.t || Date.now();
-      o.moves = typeof o.moves === 'number' ? o.moves : 30; o.ess = o.ess || 0;
+      o.moves = typeof o.moves === 'number' ? Math.max(0, o.moves) : 30; o.ess = o.ess || 0;
       Object.keys(o.heroes).forEach(id => { if (BY[id]) { o.heroes[id].cust = custOf(id, o.heroes[id].cust); o.heroes[id].rank = o.heroes[id].rank || 0; } });
       Object.keys(o.heroes).forEach(id => { const hh = o.heroes[id]; const old = (id === o.active && !hh.eq) ? o.eq : null; hh.eq = Object.assign(blankEq(), hh.eq || old || {}); });
       o.eq = null;
@@ -2805,6 +2805,8 @@ nav button[aria-selected="true"] svg { transform: translateY(-1px) scale(1.12); 
     }
     updateBattle();
   }
+  // recargas e efeitos são do herói em campo: não passam para o próximo
+  function clearFx() { R.cds = [0, 0, 0]; R.fury = R.guard = R.regenT = R.song = R.dot = R.weak = R.enrage = 0; }
   function heroDown() {
     R.dot = R.weak = R.enrage = R.song = 0;
     const lost = Math.floor(S.gold * 0.1); S.gold -= lost;
@@ -3079,7 +3081,7 @@ nav button[aria-selected="true"] svg { transform: translateY(-1px) scale(1.12); 
     renderSelect();
   }
   function offline() {
-    const away = Math.min(8 * 3600, (Date.now() - (S.t || Date.now())) / 1000);
+    const away = Math.max(0, Math.min(8 * 3600, (Date.now() - (S.t || Date.now())) / 1000));
     S.moves = Math.min(MAXMV, S.moves + Math.floor(away / MVSEC));
     if (away < 60 || D.dps <= 0) return;
     const hp = enemyHp(S.stage, false);
@@ -3093,7 +3095,7 @@ nav button[aria-selected="true"] svg { transform: translateY(-1px) scale(1.12); 
     V.unmount();
     $('#select').hidden = true; $('#game').hidden = false;
     $('#custBox').innerHTML = '';
-    recalc(); R.hp = D.maxHp; R.mp = D.maxMp; R.capT = 0; R.cd = 0; R.combo = 0; R.zoneShown = -1;
+    recalc(); clearFx(); R.hp = D.maxHp; R.mp = D.maxMp; R.capT = 0; R.cd = 0; R.combo = 0; R.zoneShown = -1;
     if (!first) offline();
     { const th = V.thumbs([S.active], thumbMap([S.active]))[S.active]; if (th) THUMB[S.active] = th; }
     $('#hpor').innerHTML = portrait(S.active);
@@ -3509,7 +3511,7 @@ nav button[aria-selected="true"] svg { transform: translateY(-1px) scale(1.12); 
       if (S.gold >= rc && !S.heroes[arg]) { S.gold -= rc; S.heroes[arg] = newHero(arg); toast(BY[arg].nome + ' se juntou ao grupo'); render(); save(); }
     }
     else if (act === 'pick') {
-      S.active = arg; recalc(); R.hp = D.maxHp; R.mp = D.maxMp; R.capT = 0; R.cd = 0; R.combo = 0;
+      S.active = arg; recalc(); clearFx(); R.hp = D.maxHp; R.mp = D.maxMp; R.capT = 0; R.cd = 0; R.combo = 0;
       $('#hpor').innerHTML = portrait(arg); $('#hname').textContent = heroName(arg);
       V.setHero(arg, BY[arg].melee, resolve(arg, S.heroes[arg].cust)); spawn(); render(); save();
     }
